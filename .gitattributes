@@ -1,0 +1,38 @@
+* text=auto
+
+*.cs text diff=csharp
+
+# Unity text assets: always LF, as Unity writes them
+*.unity text eol=lf
+*.prefab text eol=lf
+*.meta text eol=lf
+*.mat text eol=lf
+*.anim text eol=lf
+*.controller text eol=lf
+*.overrideController text eol=lf
+*.physicsMaterial2D text eol=lf
+*.spriteatlas text eol=lf
+*.spriteatlasv2 text eol=lf
+*.inputactions text eol=lf
+*.asmdef text eol=lf
+*.scenetemplate text eol=lf
+
+# .asset files can be binary, so let git detect the type
+*.asset text=auto eol=lf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.psd binary
+*.psb binary
+*.aseprite binary
+*.ase binary
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.mp4 binary
+*.ttf binary
+*.otf binary
+*.fbx binary
+*.dll binary
