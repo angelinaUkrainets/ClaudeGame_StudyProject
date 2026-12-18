@@ -13,6 +13,7 @@ Unity 6 (editor `6000.4.5f1`) 2D project on the Universal Render Pipeline (URP 1
 - Naming: `PascalCase` for classes, `_camelCase` for private fields (including `[SerializeField] private`).
 - Don't change `.meta` files or anything in `ProjectSettings/` unless the user asks.
 - Before big changes (new systems, refactors across files, scene/prefab restructuring), present a plan and wait for approval.
+- All comments and descriptions on English
 
 ## Commands
 
@@ -48,4 +49,3 @@ The project uses the **new Input System only** (`com.unity.inputsystem`). Don't 
 - Commit `.meta` files together with their assets. Unity creates them on import, so a new script has no `.meta` until the Editor has opened the project. Never hand-edit GUIDs.
 - `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `*.csproj` and `*.sln` are generated and git-ignored.
 - Scenes (`Assets/Scenes/*.unity`) and `ProjectSettings/*.asset` are YAML. The Editor often rewrites them with incidental changes such as new serialized fields. Changing them by hand is fragile, so prefer to describe Editor steps or write editor scripts.
-- Comments and inspector headers in existing scripts are in Ukrainian. Keep that style when editing them.
