@@ -4,6 +4,11 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerMovement : MonoBehaviour
 {
+    private const string MoveActionName = "Player/Move";
+    private const string JumpActionName = "Player/Jump";
+    private const string SprintActionName = "Player/Sprint";
+    private const float InputDeadZone = 0.01f;
+
     [Header("Movement")]
     [SerializeField] private float _moveSpeed = 7f;
     [SerializeField] private float _sprintMultiplier = 1.5f;
@@ -45,9 +50,15 @@ public class PlayerMovement : MonoBehaviour
         _rb.freezeRotation = true;
         _startPosition = _rb.position;
 
-        _moveAction = InputSystem.actions.FindAction("Player/Move");
-        _jumpAction = InputSystem.actions.FindAction("Player/Jump");
-        _sprintAction = InputSystem.actions.FindAction("Player/Sprint");
+        _moveAction = InputSystem.actions.FindAction(MoveActionName);
+        _jumpAction = InputSystem.actions.FindAction(JumpActionName);
+        _sprintAction = InputSystem.actions.FindAction(SprintActionName); // optional
+
+        if (_moveAction == null || _jumpAction == null)
+        {
+            Debug.LogError($"Actions '{MoveActionName}' and '{JumpActionName}' are required in the project-wide input actions.", this);
+            enabled = false;
+        }
     }
 
     private void Update()
@@ -68,6 +79,14 @@ public class PlayerMovement : MonoBehaviour
         UpdateFacing();
     }
 
+    private void FixedUpdate()
+    {
+        _isGrounded = CheckGround();
+
+        Move();
+        HandleJump();
+    }
+
     private void OnDisable()
     {
         // Stop immediately and forget pending input when movement is turned off (e.g. on Game Over)
@@ -85,27 +104,7 @@ public class PlayerMovement : MonoBehaviour
         _rb.linearVelocity = Vector2.zero;
         _isGrounded = false;
         ClearInputState();
-
-        _isFacingRight = true;
-        Vector3 scale = transform.localScale;
-        scale.x = Mathf.Abs(scale.x);
-        transform.localScale = scale;
-    }
-
-    private void ClearInputState()
-    {
-        _moveInput = 0f;
-        _jumpBufferTimer = 0f;
-        _coyoteTimer = 0f;
-        _jumpCutRequested = false;
-    }
-
-    private void FixedUpdate()
-    {
-        _isGrounded = CheckGround();
-
-        Move();
-        HandleJump();
+        SetFacing(true);
     }
 
     private void Move()
@@ -115,7 +114,7 @@ public class PlayerMovement : MonoBehaviour
             speed *= _sprintMultiplier;
 
         float targetSpeed = _moveInput * speed;
-        float rate = Mathf.Abs(targetSpeed) > 0.01f ? _acceleration : _deceleration;
+        float rate = Mathf.Abs(targetSpeed) > InputDeadZone ? _acceleration : _deceleration;
 
         Vector2 velocity = _rb.linearVelocity;
         velocity.x = Mathf.MoveTowards(velocity.x, targetSpeed, rate * Time.fixedDeltaTime);
@@ -149,13 +148,27 @@ public class PlayerMovement : MonoBehaviour
 
     private void UpdateFacing()
     {
-        if ((_moveInput > 0.01f && !_isFacingRight) || (_moveInput < -0.01f && _isFacingRight))
-        {
-            _isFacingRight = !_isFacingRight;
-            Vector3 scale = transform.localScale;
-            scale.x *= -1f;
-            transform.localScale = scale;
-        }
+        if (_moveInput > InputDeadZone && !_isFacingRight)
+            SetFacing(true);
+        else if (_moveInput < -InputDeadZone && _isFacingRight)
+            SetFacing(false);
+    }
+
+    // Flips the sprite through localScale.x
+    private void SetFacing(bool faceRight)
+    {
+        _isFacingRight = faceRight;
+        Vector3 scale = transform.localScale;
+        scale.x = Mathf.Abs(scale.x) * (faceRight ? 1f : -1f);
+        transform.localScale = scale;
+    }
+
+    private void ClearInputState()
+    {
+        _moveInput = 0f;
+        _jumpBufferTimer = 0f;
+        _coyoteTimer = 0f;
+        _jumpCutRequested = false;
     }
 
     private void OnDrawGizmosSelected()

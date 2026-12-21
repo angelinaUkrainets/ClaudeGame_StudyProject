@@ -84,12 +84,17 @@ public class ArenaBounds : MonoBehaviour
             PlaceWall(_ceiling, new Vector2(b.center.x, b.yMax + t / 2f), new Vector2(b.width + 2f * t, t));
     }
 
-    private static void PlaceWall(BoxCollider2D wall, Vector2 worldCenter, Vector2 size)
+    private static void PlaceWall(BoxCollider2D wall, Vector2 worldCenter, Vector2 worldSize)
     {
         wall.transform.position = worldCenter;
         wall.transform.rotation = Quaternion.identity;
-        wall.size = size;
         wall.offset = Vector2.zero;
+
+        // Collider size is in local space: undo the parent's scale so the wall keeps its world size
+        Vector3 scale = wall.transform.lossyScale;
+        wall.size = new Vector2(
+            worldSize.x / Mathf.Max(Mathf.Abs(scale.x), Mathf.Epsilon),
+            worldSize.y / Mathf.Max(Mathf.Abs(scale.y), Mathf.Epsilon));
     }
 
     private static Rect CalculateBounds(Camera camera)
