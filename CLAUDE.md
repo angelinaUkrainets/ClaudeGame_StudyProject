@@ -14,6 +14,7 @@ Unity 6 (editor `6000.4.5f1`) 2D project on the Universal Render Pipeline (URP 1
 - Don't change `.meta` files or anything in `ProjectSettings/` unless the user asks.
 - Before big changes (new systems, refactors across files, scene/prefab restructuring), present a plan and wait for approval.
 - All comments and descriptions on English
+- Game design is in GAME.md, read it before planning.
 
 ## Commands
 
