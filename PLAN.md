@@ -40,7 +40,7 @@ Each task takes 15–30 min (the estimate in minutes is in brackets) and ends wi
 ### Phase 1: Player and arena
 - [x] 1.1 `PlayerMovement`: add `OnDisable` (zero velocity, input, jump buffer and coyote timers) and `ResetState()` [15]
   - Check: in PlayerTest, turning the component off mid-run stops the player at once. Jumping works as before.
-- [ ] 1.2 `ArenaBounds`: left and right walls and a ceiling from the camera, 0-friction material [20]
+- [x] 1.2 `ArenaBounds`: left and right walls and a ceiling from the camera, 0-friction material [20]
   - Check: the player cannot leave the screen, and slides down a wall instead of sticking to it.
 - [ ] 1.3 `CollectorSceneBuilder` v1: camera, floor, 3–4 platforms, arena, player → `Assets/Scenes/Collector.unity` [30]
   - Check: Tools → Create Collector Scene gives a playable scene, and every platform can be reached by jumping.
