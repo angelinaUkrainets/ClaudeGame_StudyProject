@@ -35,6 +35,7 @@ public class PlayerMovement : MonoBehaviour
     private float _coyoteTimer;
     private float _jumpBufferTimer;
     private bool _jumpCutRequested;
+    private Vector2 _startPosition;
 
     public bool IsGrounded => _isGrounded;
 
@@ -42,6 +43,7 @@ public class PlayerMovement : MonoBehaviour
     {
         _rb = GetComponent<Rigidbody2D>();
         _rb.freezeRotation = true;
+        _startPosition = _rb.position;
 
         _moveAction = InputSystem.actions.FindAction("Player/Move");
         _jumpAction = InputSystem.actions.FindAction("Player/Jump");
@@ -64,6 +66,38 @@ public class PlayerMovement : MonoBehaviour
             _jumpCutRequested = true;
 
         UpdateFacing();
+    }
+
+    private void OnDisable()
+    {
+        // Stop immediately and forget pending input when movement is turned off (e.g. on Game Over)
+        if (_rb != null)
+            _rb.linearVelocity = Vector2.zero;
+        ClearInputState();
+    }
+
+    // Moves the player back to the start position in a clean state (used on restart)
+    [ContextMenu("Reset State")]
+    public void ResetState()
+    {
+        _rb.position = _startPosition;
+        transform.position = _startPosition;
+        _rb.linearVelocity = Vector2.zero;
+        _isGrounded = false;
+        ClearInputState();
+
+        _isFacingRight = true;
+        Vector3 scale = transform.localScale;
+        scale.x = Mathf.Abs(scale.x);
+        transform.localScale = scale;
+    }
+
+    private void ClearInputState()
+    {
+        _moveInput = 0f;
+        _jumpBufferTimer = 0f;
+        _coyoteTimer = 0f;
+        _jumpCutRequested = false;
     }
 
     private void FixedUpdate()

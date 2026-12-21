@@ -38,7 +38,7 @@ Each task takes 15–30 min (the estimate in minutes is in brackets) and ends wi
 - [x] 0.2 Rewrite GAME.md and PLAN.md as a platformer, remove `TopDownPlayerMovement` [15]
 
 ### Phase 1: Player and arena
-- [ ] 1.1 `PlayerMovement`: add `OnDisable` (zero velocity, input, jump buffer and coyote timers) and `ResetState()` [15]
+- [x] 1.1 `PlayerMovement`: add `OnDisable` (zero velocity, input, jump buffer and coyote timers) and `ResetState()` [15]
   - Check: in PlayerTest, turning the component off mid-run stops the player at once. Jumping works as before.
 - [ ] 1.2 `ArenaBounds`: left and right walls and a ceiling from the camera, 0-friction material [20]
   - Check: the player cannot leave the screen, and slides down a wall instead of sticking to it.
